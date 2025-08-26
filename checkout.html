@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout - Tugende Bid</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Arial', sans-serif;
+      background-color: #f3f4f6;
+      color: #1f2937;
+      line-height: 1.6;
+    }
+    nav {
+      background-color: #1e3a8a;
+      color: white;
+      padding: 1rem;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+    nav .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 1rem;
+    }
+    nav .logo {
+      font-size: 1.875rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      text-decoration: none;
+      color: white;
+    }
+    nav .nav-links {
+      display: flex;
+      gap: 0.25rem;
+    }
+    nav .nav-links a {
+      color: white;
+      text-decoration: none;
+      padding: 0.5rem 0.75rem;
+      border-radius: 8px;
+      transition: background-color 0.3s;
+    }
+    nav .nav-links a:hover {
+      background-color: #1e40af;
+    }
+    nav .nav-links a.active {
+      background-color: #1e40af;
+    }
+    section {
+      max-width: 1200px;
+      margin: 3rem auto;
+      padding: 0 1rem;
+    }
+    section h2 {
+      font-size: 1.875rem;
+      font-weight: 800;
+      text-align: center;
+      margin-bottom: 2.5rem;
+      color: #1f2937;
+    }
+    .checkout-container {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+    .checkout-form, .order-summary {
+      background-color: white;
+      padding: 1.5rem;
+      border-radius: 12px;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+    .checkout-form h3, .order-summary h3 {
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: #1f2937;
+      margin-bottom: 1rem;
+    }
+    .checkout-form label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      color: #1f2937;
+    }
+    .checkout-form input, .checkout-form select {
+      width: 100%;
+      padding: 0.75rem;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      font-size: 1rem;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+      outline: none;
+      margin-bottom: 1rem;
+    }
+    .checkout-form input:focus, .checkout-form select:focus {
+      outline: 2px solid #3b82f6;
+    }
+    .order-item {
+      display: flex;
+      align-items: flex-start;
+      margin-bottom: 1rem;
+      transition: all 0.3s;
+    }
+    .order-item:hover {
+      transform: scale(1.05);
+    }
+    .order-item img {
+      width: 96px;
+      height: 96px;
+      object-fit: cover;
+      border-radius: 8px;
+      margin-right: 1rem;
+    }
+    .order-item .content {
+      flex: 1;
+    }
+    .order-item h4 {
+      font-size: 1.125rem;
+      font-weight: 600;
+      color: #1f2937;
+    }
+    .order-item p {
+      font-size: 0.875rem;
+      color: #6b7280;
+      margin: 0.25rem 0;
+    }
+    .order-item .price {
+      font-size: 1.125rem;
+      font-weight: 700;
+      color: #3b82f6;
+    }
+    .order-total {
+      text-align: right;
+      margin-top: 1rem;
+    }
+    .order-total p {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #1f2937;
+    }
+    .form-buttons {
+      display: flex;
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+    .form-buttons button, .form-buttons a {
+      padding: 0.75rem 1.5rem;
+      border: none;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background-color 0.3s;
+    }
+    .form-buttons .place-order {
+      background-color: #facc15;
+      color: #1f2937;
+    }
+    .form-buttons .place-order:hover {
+      background-color: #eab308;
+    }
+    .form-buttons .cancel {
+      background-color: #ef4444;
+      color: white;
+    }
+    .form-buttons .cancel:hover {
+      background-color: #dc2626;
+    }
+    footer {
+      background-color: #1e3a8a;
+      color: white;
+      padding: 1.5rem 1rem;
+      text-align: center;
+    }
+    footer .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+    footer .divider {
+      border-top: 1px solid #3b82f6;
+      padding-top: 1rem;
+    }
+    footer p {
+      font-size: 1rem;
+    }
+    footer .links {
+      margin: 0.75rem 0;
+      display: flex;
+      justify-content: center;
+      gap: 0.75rem;
+    }
+    footer .links a {
+      color: white;
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+    footer .links a:hover {
+      color: #facc15;
+    }
+    footer .social {
+      display: flex;
+      justify-content: center;
+      gap: 0.75rem;
+      margin-top: 1rem;
+    }
+    footer .social a {
+      color: white;
+      transition: color 0.3s;
+    }
+    footer .social a:hover {
+      color: #facc15;
+    }
+    footer .social svg {
+      width: 24px;
+      height: 24px;
+    }
+    @media (min-width: 640px) {
+      nav .container, section, footer .container {
+        padding: 0 1.5rem;
+      }
+    }
+    @media (min-width: 1024px) {
+      .checkout-container {
+        flex-direction: row;
+      }
+      .checkout-form {
+        flex: 2;
+      }
+      .order-summary {
+        flex: 1;
+      }
+      nav .nav-links {
+        gap: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="container">
+      <a href="index.html" class="logo">Tugende Bid</a>
+      <div class="nav-links">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="my-bids.html" class="nav-link">My Bids</a>
+        <a href="cart.html" class="nav-link">Cart</a>
+        <a href="checkout.html" class="nav-link">Checkout</a>
+        <a href="login.html" class="nav-link">Login</a>
+      </div>
+    </div>
+  </nav>
+
+  <section id="checkout">
+    <h2>Checkout</h2>
+    <div class="checkout-container">
+      <div class="checkout-form">
+        <h3>Billing Information</h3>
+        <label for="name">Full Name</label>
+        <input type="text" id="name" placeholder="John Doe" required>
+        <label for="email">Email</label>
+        <input type="email" id="email" placeholder="john.doe@example.com" required>
+        <label for="address">Address</label>
+        <input type="text" id="address" placeholder="123 Main St, Kampala" required>
+        <label for="phone">Phone Number</label>
+        <input type="tel" id="phone" placeholder="+256 123 456 789" required>
+        <label for="payment">Payment Method</label>
+        <select id="payment" required>
+          <option value="">Select Payment Method</option>
+          <option value="credit-card">Credit Card</option>
+          <option value="mobile-money">Mobile Money</option>
+        </select>
+        <div class="form-buttons">
+          <button class="place-order">Place Order</button>
+          <a href="cart.html" class="cancel">Cancel</a>
+        </div>
+      </div>
+      <div class="order-summary">
+        <h3>Order Summary</h3>
+        <div class="order-item">
+          <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c" alt="Manual Sewing Machine">
+          <div class="content">
+            <h4>Manual Sewing Machine</h4>
+            <p>Vintage model - Working condition</p>
+            <p class="price">Price: UGX 180,000</p>
+          </div>
+        </div>
+        <div class="order-total">
+          <p>Total: UGX 180,000</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="divider">
+        <p>&copy; 2025 Tugende Bid. All rights reserved.</p>
+        <div class="links">
+          <a href="#">About Us</a>
+          <a href="#">Contact</a>
+          <a href="#">Terms & Conditions</a>
+        </div>
+        <div class="social">
+          <a href="#"><svg fill="currentColor" viewBox="0 0 24 24"><path d="M18.77 7.46H14.5v-1.9c0-.9.6-1.1 1-1.1h3V.5h-4.33C10.24.5 9.5 3.44 9.5 5.32v2.14h-3v4h3v12h5v-12h3.85l.42-4z"/></svg></a>
+          <a href="#"><svg fill="currentColor" viewBox="0 0 24 24"><path d="M23.5 12c0-6.63-5.37-12-12-12S-.5 5.37-.5 12c0 5.99 4.39 10.93 10.13 11.82v-8.34h-3.04v-3.48h3.04V9.14c0-3 1.79-4.65 4.53-4.65 1.31 0 2.67.23 2.67.23v2.94h-1.5c-1.48 0-1.94.92-1.94 1.87v2.24h3.3l-.53 3.48h-2.77v8.34C19.11 22.93 23.5 17.99 23.5 12z"/></svg></a>
+          <a href="#"><svg fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.04c-5.5 0-9.96 4.46-9.96 9.96 0 4.41 2.87 8.15 6.84 9.49.5.09.68-.22.68-.48v-1.7c-2.78.6-3.36-1.34-3.36-1.34-.46-1.16-1.12-1.47-1.12-1.47-.91-.62.07-.61.07-.61 1.01.07 1.54 1.04 1.54 1.04.9 1.54 2.36 1.1 2.94.84.09-.65.35-1.1.64-1.35-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.58 9.58 0 012.5-.34c.85 0 1.71.11 2.5.34 1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48 3.97-1.34 6.84-5.08 6.84-9.49 0-5.5-4.46-9.96-9.96-9.96z"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+    console.log('Current page:', currentPage);
+    document.querySelectorAll('.nav-link').forEach(link => {
+      if (link.getAttribute('href') === currentPage) {
+        link.classList.add('active');
+      }
+    });
+  </script>
+</body>
+</html>
